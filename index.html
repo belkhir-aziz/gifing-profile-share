@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join Your Friend on Gifty!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #0891B2 0%, #06B6D4 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 400px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .logo {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 20px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+        }
+        
+        h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .subtitle {
+            font-size: 16px;
+            opacity: 0.9;
+            margin-bottom: 30px;
+            line-height: 1.4;
+        }
+        
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 15px 25px;
+            margin: 10px 0;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.2s ease;
+            background: white;
+            color: #0891B2;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .info {
+            margin-top: 20px;
+            font-size: 14px;
+            opacity: 0.8;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">🎁</div>
+        <h1>You're Invited!</h1>
+        <p class="subtitle">Your friend wants to connect with you on Gifty - the best way to share gift ideas and celebrate together!</p>
+        
+        <a href="#" id="playStoreBtn" class="btn">
+            📱 Download Gifty from Google Play
+        </a>
+        
+        <div class="info">
+            After installing the app, come back and tap this link again to connect with your friend!
+        </div>
+    </div>
+
+    <script>
+        // Get friend ID from URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const friendId = urlParams.get('id');
+        
+        // Play Store link
+        const playStoreUrl = 'https://play.google.com/store/apps/details?id=com.abelkhir.gifting';
+        
+        // Deep link for users who already have the app
+        const appUrl = friendId 
+            ? `gifting://add-friend?id=${friendId}&ref=web` 
+            : 'gifting://';
+        
+        // Set button link
+        document.getElementById('playStoreBtn').href = playStoreUrl;
+        
+        // Try to open the app automatically when page loads
+        function tryOpenApp() {
+            if (friendId) {
+                // Try custom scheme first (for users who already have the app)
+                window.location.href = appUrl;
+                
+                // If app doesn't open in 2 seconds, show download button more prominently
+                setTimeout(() => {
+                    document.querySelector('.subtitle').innerHTML = 
+                        "Looks like you don't have the app yet! Download it below to connect with your friend.";
+                }, 2000);
+            }
+        }
+        
+        // Auto-try to open app on page load
+        window.addEventListener('load', () => {
+            setTimeout(tryOpenApp, 500);
+        });
+    </script>
+</body>
+</html>
